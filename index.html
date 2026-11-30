@@ -211,6 +211,48 @@ html[data-os=android] .tabs{height:68px}
 .hbar i{width:134px;height:5px;border-radius:3px;background:#111}
 html[data-os=android] .hbar i{width:108px;height:4px;background:#555}
 .fk-note{padding:8px 16px 6px;border-top:1px solid rgba(255,255,255,.14);margin-top:4px;font:500 11px var(--fk-font,system-ui);color:rgba(255,255,255,.6)}
+/* web view (laptop, desktop, tablet): Nextdoor's website layout instead of the app */
+.webhdr,.lnav,.rrail{display:none}
+@media (min-width:768px){
+  .stage{display:block;height:100dvh}
+  .phone{width:100%;height:100dvh;border-radius:0!important;padding:0;box-shadow:none;background:#fff;transform:none!important}
+  #app{border-radius:0!important;--fk-nav:0px}
+  .sb,.tabs,.hbar,.aside,.view>.top{display:none!important}
+  .webhdr{display:flex;align-items:center;gap:18px;height:64px;padding:0 24px;background:#fff;border-bottom:1px solid var(--line);flex:none;position:relative;z-index:30}
+  .webhdr .hood{flex:none;width:240px}
+  .wsearch{flex:1;max-width:560px;height:42px;border-radius:21px;background:var(--chip);display:flex;align-items:center;gap:10px;padding:0 16px;color:var(--mute);font-size:15px}
+  .wr{margin-left:auto;display:flex;align-items:center;gap:6px}
+  .wpost{height:38px;padding:0 18px;border-radius:19px;background:var(--forest);color:#fff;font-weight:700;font-size:14px;margin-right:6px}
+  .wme{width:36px;height:36px;border-radius:50%;object-fit:cover;margin-left:6px}
+  .webrow{display:flex;justify-content:center;gap:24px;padding:20px 24px 120px;align-items:flex-start}
+  .center{width:600px;max-width:100%;flex:none}
+  .center .compose{border-radius:12px 12px 0 0}
+  .center .chips{border-radius:0 0 12px 12px;padding-bottom:14px}
+  .post{border-radius:12px;margin-top:12px;overflow:hidden;border:1px solid var(--line)}
+  .post.tko{border-top:1px solid var(--line)}
+  .caught{padding:28px 16px 40px;background:none}
+  .lnav{display:block;position:sticky;top:20px;width:220px;flex:none}
+  .lnav button{display:flex;align-items:center;gap:12px;width:100%;height:44px;padding:0 12px;border-radius:10px;font-size:15px;font-weight:600;color:#3a3d3b;text-align:left}
+  .lnav button.on{background:#e7efe9;color:var(--forest)}
+  .lnav button:hover{background:var(--chip)}
+  .lnav hr{border:0;border-top:1px solid var(--line);margin:10px 0}
+  .lnav small{display:block;padding:4px 12px;font-size:12px;color:var(--mute)}
+  .rrail{display:block;position:sticky;top:20px;width:300px;flex:none}
+  .card2{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:12px}
+  .card2 h4{margin:0 0 10px;font-size:16px}
+  .card2 .ev{display:flex;gap:12px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+  .card2 .ev:first-of-type{border-top:0}
+  .card2 .ev .d{width:42px;height:46px;border-radius:8px;background:var(--chip);display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;font-size:16px;line-height:1;flex:none}
+  .card2 .ev .d small{font-size:9.5px;color:#c0392b;font-weight:800;letter-spacing:.06em;margin-bottom:3px}
+  .card2 .ev b{display:block;font-size:14px}.card2 .ev span{font-size:12.5px;color:var(--mute)}
+  .card2 .stat{display:flex;gap:20px;font-size:13px;color:var(--mute)}.card2 .stat b{display:block;font-size:18px;color:var(--ink)}
+  #fsf-scroll .fsf-search,#fsf-scroll .chips,#fsf-scroll .grid{max-width:980px;margin:0 auto}
+  #fsf-scroll .grid{grid-template-columns:repeat(4,1fr);gap:20px 16px;padding:16px 24px 120px}
+  #fsf-scroll .fsf-search{padding:20px 24px 10px}#fsf-scroll .chips{padding:0 24px 8px}
+  #v-fsf::before{content:"For Sale & Free";display:block;max-width:980px;margin:0 auto;width:100%;padding:20px 24px 0;font-size:24px;font-weight:800}
+}
+@media (min-width:768px) and (max-width:979px){.lnav{display:none}}
+@media (min-width:768px) and (max-width:1219px){.rrail{display:none}}
 /* desktop side note */
 .aside{width:300px;color:#2a3a30;display:none}
 .aside .k{font:700 12px system-ui;letter-spacing:.12em;text-transform:uppercase;color:#4f7a5e}
@@ -222,7 +264,7 @@ html[data-os=android] .hbar i{width:108px;height:4px;background:#555}
 .aside li:hover{color:var(--green)}
 .aside small{display:block;margin-top:22px;font-size:12px;color:#6e7d73}
 @media (min-width:1100px) and (min-height:700px){.aside{display:block}}
-@media (max-width:760px){
+@media (max-width:767px){
   .stage{padding:0;display:block}
   .phone{width:100%;height:100dvh;transform:none!important;border-radius:0!important;padding:0;box-shadow:none;background:#fff}
   #app{border-radius:0!important}
@@ -242,6 +284,9 @@ html[data-os=android] .hbar i{width:108px;height:4px;background:#555}
     <svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.5" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="20" height="9" rx="2"/><path d="M25 4.5v4c.8-.3 1.3-1.1 1.3-2s-.5-1.7-1.3-2Z" opacity=".4"/></svg>
   </div></div>
 
+  <header class="webhdr"><div class="hood"><span class="mark"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M4 21V10.5L12 4l8 6.5V21h-5.5v-6h-5v6z" fill="#8ed500"/></svg></span><span>Noe Valley</span></div>
+    <div class="wsearch"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6b6f6c" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.8"/><path d="m20 20-4.6-4.6"/></svg>Search Nextdoor</div>
+    <div class="wr"><button class="wpost">+ Post</button><button class="ib" aria-label="Notifications"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1a1a1a" stroke-width="2" stroke-linejoin="round"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0" stroke-linecap="round"/></svg></button><button class="ib" aria-label="Messages"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1a1a1a" stroke-width="2" stroke-linejoin="round"><path d="M4 5.5h16v10.5H9.5L5 19.5V16H4z"/></svg><span class="dot">2</span></button><img class="wme" id="me2" alt=""></div></header>
   <div class="views">
     <!-- HOME -->
     <section class="view on" id="v-home">
@@ -250,11 +295,11 @@ html[data-os=android] .hbar i{width:108px;height:4px;background:#555}
         <button class="ib" aria-label="Search"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="#1a1a1a" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.8"/><path d="m20 20-4.6-4.6"/></svg></button>
         <button class="ib" aria-label="Messages"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="#1a1a1a" stroke-width="2" stroke-linejoin="round"><path d="M4 5.5h16v10.5H9.5L5 19.5V16H4z"/></svg><span class="dot">2</span></button>
       </div>
-      <div class="scroll" id="home-scroll">
+      <div class="scroll" id="home-scroll"><div class="webrow"><nav class="lnav" id="lnav"></nav><div class="center">
         <div class="compose"><img id="me" alt=""><div class="in">Share something with your neighbors…</div></div>
         <div class="chips"><span class="chip on">For you</span><span class="chip">Recent</span><span class="chip">Nearby</span><span class="chip">Recommendations</span><span class="chip">Events</span><span class="chip">Safety</span></div>
         <div id="feed"></div>
-      </div>
+      </div><aside class="rrail" id="rrail"></aside></div></div>
     </section>
     <!-- FOR SALE & FREE -->
     <section class="view" id="v-fsf">
@@ -566,9 +611,22 @@ document.getElementById('grid').innerHTML=IT.map(x=>x?`<div class="item"><div cl
 
 /* app behaviour */
 const $=id=>document.getElementById(id);
+document.getElementById('me2').src=U('photo-1500648767791-00dcc994a43e?w=120&h=120&fit=crop&crop=faces');
+const ic=p=>`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+$('lnav').innerHTML=`<button class="on" data-nav="home" onclick="show('home')">${ic('<path d="M4 21V10.5L12 4l8 6.5V21h-5.5v-6h-5v6z"/>')}Home</button>
+<button data-nav="fsf" onclick="show('fsf')">${ic('<path d="M3.5 12.2V4.5a1 1 0 0 1 1-1h7.7l8.3 8.3a1 1 0 0 1 0 1.4l-7.3 7.3a1 1 0 0 1-1.4 0z"/><circle cx="8" cy="8" r="1.3"/>')}For Sale &amp; Free</button>
+<button>${ic('<circle cx="9" cy="8" r="3.2"/><path d="M3 20c.6-3.6 3-5.5 6-5.5s5.4 1.9 6 5.5M16 5.2a3 3 0 0 1 0 5.6M18 14.6c1.8.7 2.8 2.5 3 5.4"/>')}Groups</button>
+<button>${ic('<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>')}Events</button>
+<button>${ic('<path d="M4 20V9l8-5 8 5v11"/><path d="M9 20v-6h6v6"/>')}Real Estate</button>
+<button>${ic('<path d="M4 7h16v13H4zM9 7V4h6v3"/>')}Local businesses</button><hr><small>Noe Valley · San Francisco</small>`;
+$('rrail').innerHTML=`<div class="card2"><h4>Noe Valley</h4><div class="stat"><div><b>4,812</b>neighbors</div><div><b>26</b>new this week</div></div></div>
+<div class="card2"><h4>Upcoming events</h4>
+<div class="ev"><div class="d"><small>DEC</small>6</div><div><b>Holiday Lights Walk</b><span>Sat 5:30 PM · 22nd &amp; Noe</span></div></div>
+<div class="ev"><div class="d"><small>DEC</small>7</div><div><b>Ice cream social</b><span>Sun 2:00 PM · Upper Noe Rec</span></div></div>
+<div class="ev"><div class="d"><small>DEC</small>6</div><div><b>Holiday building challenge</b><span>Sat 10:00 AM · Noe Valley Library</span></div></div></div>`;
 let cur='home';
 function show(v){cur=v;document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));
- document.querySelectorAll('.tab[data-tab]').forEach(t=>t.classList.toggle('on',t.dataset.tab===v));
+ document.querySelectorAll('.tab[data-tab]').forEach(t=>t.classList.toggle('on',t.dataset.tab===v));document.querySelectorAll('[data-nav]').forEach(t=>t.classList.toggle('on',t.dataset.nav===v));
  closeSheets();setTimeout(()=>{FlicksKit.scan();FlicksKit.redock&&FlicksKit.redock()},30)}
 function like(b){b.classList.toggle('liked');b.querySelector('svg').setAttribute('fill',b.classList.contains('liked')?'#d8344b':'none')}
 function carDots(){const c=$('car'),i=Math.round(c.scrollLeft/(c.firstElementChild.offsetWidth+10));[...$('cdots').children].forEach((d,k)=>d.classList.toggle('on',k===i))}
@@ -662,7 +720,7 @@ FlicksKit.init({root:'#app',maxLive:4,brands:BR,
 $('aside-list').innerHTML=FlicksKit.flows.map(f=>`<li onclick="FlicksKit.go('${f.id}')">${f.label.replace('&','&amp;')}</li>`).join('');
 dock($('tabs').offsetHeight+'px');
 setTimeout(()=>{if(!taOpen&&$('home-scroll').scrollTop<40)goTA('ta-starbucks')},900);
-function fitPhone(){const ph=document.querySelector('.phone');if(innerWidth<=760){ph.style.transform='';return}const s=Math.min(1,(innerHeight-24)/866,(innerWidth-24)/412);ph.style.transform=s<1?`scale(${s})`:''}
+function fitPhone(){const ph=document.querySelector('.phone');if(innerWidth<=767||innerWidth>=768){ph.style.transform='';return}const s=Math.min(1,(innerHeight-24)/866,(innerWidth-24)/412);ph.style.transform=s<1?`scale(${s})`:''}
 fitPhone();addEventListener('resize',()=>{fitPhone();dock($('tabs').offsetHeight+'px')});
 </script>
 </body></html>
