@@ -461,19 +461,21 @@ function closeSheets(){const was=document.querySelector('.sheet.on');$('scrim').
 const SLOT_ADV={'ta-starbucks':'starbucks','ta-yeti':'yeti','ta-casper':'casper','ta-westelm':'westelm','ca-trek':'trek','ca-uppababy':'uppababy','ca-pizzahut':'pizzahut','tko-lovesac':'lovesac','vid-silverado':'chevy','car-bmo':'bmo','spot-barkbox':'barkbox','lead-geico':'geico','fsf-lc':'lc'};
 const clean=u=>{u=String(u||'').replace(/\$\{[^}]*\}/g,'');const i=u.search(/https?:\/\//);if(i<0)return '';u=u.slice(i);try{if(new URL(u).pathname.length<2)return ''}catch(e){return ''}return u};
 let pend=null;
-function openUrl(u){const w=window.open(u,'_blank');if(w){try{w.opener=null}catch(e){}return}leave(u)}
+/* Straight to the advertiser, no confirmation: new tab, or this tab if the browser blocks new tabs */
+function openUrl(u){const w=window.open(u,'_blank');if(w){try{w.opener=null}catch(e){}return}location.href=u}
 function leave(u){$('leave').innerHTML=`<div class="grab"></div><div class="lv"><b>Continue to ${new URL(u).hostname.replace(/^www\./,'')}</b><p>${u}</p><button class="big" onclick="window.open('${u}','_blank');closeSheets()">Open</button><button class="big ghost" onclick="closeSheets()">Stay on Nextdoor</button></div>`;openSheet('leave')}
 function native(slot){
  const fb=ADV[SLOT_ADV[slot]].url,s=FlicksKit.slots[slot];
  if(!s||!s.ready||FlicksKit.stub){openUrl(fb);return}
  const w=window.open('about:blank','_blank');
- if(!w){pend={slot,w:null,fb};FlicksKit.pressCta(slot);setTimeout(()=>{if(pend&&pend.slot===slot){pend=null;leave(fb)}},900);return}
+ if(!w){pend={slot,w:null,fb};FlicksKit.pressCta(slot);setTimeout(()=>{if(pend&&pend.slot===slot){pend=null;location.href=fb}},900);return}
  try{w.opener=null}catch(e){}
  pend={slot,w,fb};FlicksKit.pressCta(slot);
  setTimeout(()=>{if(pend&&pend.slot===slot){try{w.location.href=fb}catch(e){}pend=null}},900)}
-function onCta(slot,url){
+let ctaAt={};
+function onCta(slot,url){const now=Date.now();if(now-(ctaAt[slot]||0)<1500)return;ctaAt[slot]=now;
  const u=clean(url)||ADV[SLOT_ADV[slot]||'lovesac'].url;
- if(pend&&pend.slot===slot){const p=pend;pend=null;if(p.w){try{p.w.location.href=u}catch(e){}}else leave(u);return}
+ if(pend&&pend.slot===slot){const p=pend;pend=null;if(p.w){try{p.w.location.href=u}catch(e){}}else location.href=u;return}
  openUrl(u)}
 
 /* GEICO lead form, prefilled with the neighbor's profile; coverage follows the Flick variant on screen */
