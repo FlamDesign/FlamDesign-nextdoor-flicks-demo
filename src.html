@@ -330,13 +330,27 @@ const ADV={
  casper:{name:'Casper',dom:'casper.com',col:'#1b2b4b',ini:'C',url:'https://casper.com/mattresses/'},
  trek:{name:'Trek',dom:'trekbikes.com',col:'#111',ini:'T',url:'https://www.trekbikes.com/us/en_US/bikes/kids-bikes/c/B507/'},
  uppababy:{name:'UPPAbaby',dom:'uppababy.com',col:'#3a3a3a',ini:'U',url:'https://uppababy.com/strollers/'},
- pizzahut:{name:'Pizza Hut',dom:'pizzahut.com',col:'#c8102e',ini:'PH',url:'https://www.pizzahut.com/menu'}};
+ ford:{name:'Ford',dom:'ford.com',col:'#00095b',ini:'F',url:'https://www.ford.com/suvs/'},
+ benjerry:{name:"Ben & Jerry's",dom:'benjerry.com',col:'#1d5aa6',ini:'BJ',url:'https://www.benjerry.com/flavors'},
+ lego:{name:'LEGO',dom:'lego.com',col:'#d01012',ini:'L',url:'https://www.lego.com/en-us/categories/new-sets-and-products'},
+ patagonia:{name:'Patagonia',dom:'patagonia.com',col:'#1f2a44',ini:'P',url:'https://www.patagonia.com/shop/mens/jackets-vests'},
+ bose:{name:'Bose',dom:'bose.com',col:'#111',ini:'B',url:'https://www.bose.com/c/headphones'}};
 /* AdZen: contextual text ads after a keyword (a Flick opens on hover or tap) and comment ads that answer the post */
 const TAS={
  'ta-starbucks':{b:'starbucks',line:'Holiday drinks, ready when you are',sub:'starbucks.com',cta:'Order'},
  'ta-yeti':{b:'yeti',line:'Keeps coffee hot through the market',sub:'yeti.com',cta:'Shop'},
  'ta-casper':{b:'casper',line:'Sleep in, whatever the block is up to',sub:'casper.com',cta:'Shop'},
- 'ta-westelm':{b:'westelm',line:'New pieces for a fresh living room',sub:'westelm.com',cta:'Shop'}};
+ 'ta-westelm':{b:'westelm',line:'New pieces for a fresh living room',sub:'westelm.com',cta:'Shop'},
+ 'ta-geico':{b:'geico',line:'Home, car or renters, one quote',sub:'geico.com',cta:'Get quote'},
+ 'ta-barkbox':{b:'barkbox',line:'Toys and treats picked for your dog',sub:'barkbox.com',cta:'Shop'},
+ 'ta-lovesac':{b:'lovesac',line:'Covers that go straight in the wash',sub:'lovesac.com',cta:'Shop'},
+ 'ta-silverado':{b:'chevy',line:'Built for every job on your list',sub:'chevrolet.com',cta:'Build'},
+ 'ta-ford':{b:'ford',line:'Room for the family, the dog and the gear',sub:'ford.com',cta:'Explore'},
+ 'ta-bmo':{b:'bmo',line:'Loans for the projects you are planning',sub:'bmo.com',cta:'Learn more'},
+ 'ta-benjerry':{b:'benjerry',line:'Pick the pints for Sunday',sub:'benjerry.com',cta:'Find pints'},
+ 'ta-lego':{b:'lego',line:'Sets to build together',sub:'lego.com',cta:'Shop'},
+ 'ta-patagonia':{b:'patagonia',line:'Warm layers for cold mornings',sub:'patagonia.com',cta:'Shop'},
+ 'ta-bose':{b:'bose',line:'Quiet, wherever the train takes you',sub:'bose.com',cta:'Shop'}};
 const TA=(id,txt)=>`<span class="az" data-ta="${id}">(<u>${txt}</u><sup>Ad</sup>)</span>`;
 const CA=(slot,b,msg,link)=>`<div class="cmt adc" data-ca="${slot}">${logo(b)}<div class="bub"><div class="nm"><b>${ADV[b].name}</b><span>· Sponsored</span></div><p>${msg}</p>${F(slot,b).replace('class="media flick"','class="flick"')}<a onclick="native('${slot}')" data-t="${slot}-link">${link} →</a><div class="meta"><span>Like</span><span>Reply</span></div></div></div>`;
 const logo=k=>{const a=ADV[k];return `<span class="lg" style="background:${a.col}"><img src="https://www.google.com/s2/favicons?domain=${a.dom}&sz=128" alt="" onerror="this.remove()" onload="if(this.naturalWidth<40)this.remove()">${a.ini.length>2?'<small style=font-size:11px>'+a.ini+'</small>':a.ini}</span>`};
@@ -355,19 +369,35 @@ const FEED=[
   ${acts(58,'31 comments')}${cmt('tom','Tom Whitaker','Saw a black and white cat on Duncan around 7am, heading toward the park. Will keep an eye out!')}</article>`,
  `<article class="post">${head('marcus','Marcus Bell','Glen Park · 1 hr')}
   <span class="tagl">Recommendations</span>
-  <div class="pt">Looking for a reliable electrician for an older Victorian. A few outlets keep tripping and I'd like a proper panel check before the holidays. Who have you used and loved?</div>
+  <div class="pt">Looking for a reliable electrician for an older Victorian. A few outlets keep tripping and I'd like a proper panel check before the holidays ${TA('ta-geico','home insurance from GEICO')}. Who have you used and loved?</div>
   ${acts(14,'38 comments')}${cmt('elena','Elena Ortiz','Rafael at Bright Line Electric did our whole panel. Fair price and super tidy.')}</article>`,
+ `<article class="post">${head('sam','Sam Rivera','Castro · 1 hr')}
+  <span class="tagl">Recommendations</span>
+  <div class="pt">Our couch finally gave out after 12 years of kids and a very large dog. Is there anything out there that is actually washable ${TA('ta-lovesac','washable Sactionals from Lovesac')}? Open to all ideas.</div>
+  <img class="pimg" src="${U('photo-1555041469-a586c61ea9bc?w=900&h=675&fit=crop')}" alt="Sofa">
+  ${acts(41,'28 comments')}</article>`,
+ `<article class="post">${head('marcus','Marcus Bell','Glen Park · 2 hr')}
+  <div class="pt">Selling my old pickup, 180k miles and still runs great. Thinking about upgrading to a new truck ${TA('ta-silverado','the new Chevrolet Silverado')} or going SUV ${TA('ta-ford','Ford SUVs')}. What do you all drive up these hills?</div>
+  ${acts(33,'45 comments')}${cmt('danny','Danny Okafor','Truck all the way if you haul anything. The hills are no problem.')}</article>`,
  `<article class="post">${head('grace','Grace Liu','Dolores Heights · 3 hr')}
   <span class="tagl ev">Event</span>
   <div class="pt">Our street is doing a holiday lights walk again! Hot cocoa ${TA('ta-starbucks','holiday drinks at Starbucks')} at the corner of 22nd and Noe, kids welcome, dogs very welcome.</div>
   <div class="evc"><img src="${U(PH.lights)}" alt="Holiday lights on houses"><div class="b"><div class="d"><small>DEC</small>6</div><div class="t"><b>Holiday Lights Walk</b><span>Sat 5:30 PM · 22nd &amp; Noe · 64 going</span></div></div></div>
   ${acts(121,'19 comments')}${cmt('ruth','Ruth Adler','We\'ll bring the kids! Is it ok to bring snacks to share?')}
-  ${CA('ca-pizzahut','pizzahut','Feeding the whole walk afterwards? A few pies to share go a long way on a cold night.','Order for the group at pizzahut.com')}</article>`,
+  ${CA('ca-lc','lc','Feeding the whole walk afterwards? A few HOT-N-READY pizzas go a long way on a cold night.','Order for the group at littlecaesars.com')}</article>`,
  `<article class="post">${head('nina','Nina Park','Glen Park · 3 hr')}
   <span class="tagl">Recommendations</span>
   <div class="pt">Our 7 year old wants to start biking to school in the spring. Which kids' bike actually handles our hills? Gears or no gears, hand brakes or coaster?</div>
   ${acts(22,'17 comments')}${cmt('marcus','Marcus Bell','Hand brakes for sure on these hills. Ours learned on a 20 inch with a few gears.')}
   ${CA('ca-trek','trek','On hills like Glen Park, a light 20 or 24 inch bike with hand brakes and a few gears makes the climb home much easier.','See kids\' bikes at trekbikes.com')}</article>`,
+ `<article class="post">${head('nina','Nina Park','Glen Park · 3 hr')}
+  <div class="pt">We are finally redoing our 1920s kitchen! Who did yours, and how did you pay for it ${TA('ta-bmo','home loans from BMO')}? Any lessons learned are welcome.</div>
+  <img class="pimg" src="${U('photo-1556909114-f6e7ad7d3136?w=900&h=675&fit=crop')}" alt="Kitchen">
+  ${acts(57,'36 comments')}</article>`,
+ `<article class="post">${head('grace','Grace Liu','Noe Valley · 4 hr')}
+  <span class="tagl ev">Event</span>
+  <div class="pt">Ice cream social at Upper Noe Rec Center this Sunday at 2pm! Bring a pint to share ${TA('ta-benjerry','Ben & Jerry\'s pints')} and your best toppings.</div>
+  ${acts(88,'14 comments')}</article>`,
  `<article class="post">${head('ruth','Ruth Adler','Noe Valley · 4 hr')}
   <div class="pt">The Saturday farmers market had the best persimmons I've seen all year. Get there before 10 if you want the good ones, and bring a thermos ${TA('ta-yeti','drinkware from YETI')} because it's cold at 8!</div>
   <img class="pimg" src="${U(PH.market)}" alt="Farmers market produce">
@@ -380,11 +410,24 @@ const FEED=[
  `<article class="post">${head('sam','Sam Rivera','Castro · 5 hr')}
   <div class="pt">Leaf blowers at 7am on a Saturday?? Some of us are trying to sleep ${TA('ta-casper','mattresses from Casper')}. Can we all agree on 9am, neighbors? 😅</div>
   ${acts(156,'64 comments')}${cmt('danny','Danny Okafor','Seconded. 9am is a very reasonable compromise.')}</article>`,
+ `<article class="post">${head('ruth','Ruth Adler','Noe Valley · 5 hr')}
+  <span class="tagl ev">Event</span>
+  <div class="pt">The library is hosting a holiday building challenge for kids this Saturday. Bring a set from home ${TA('ta-lego','LEGO sets to build together')} or use theirs. Prizes for the tallest tower!</div>
+  ${acts(64,'12 comments')}</article>`,
+ `<article class="post">${head('danny','Danny Okafor','Twin Peaks · 6 hr')}
+  <div class="pt">Our Saturday morning hike group meets at Twin Peaks at 7am. It's getting cold up there, so layer up ${TA('ta-patagonia','warm layers from Patagonia')}. All paces welcome!</div>
+  <img class="pimg" src="${U('photo-1483721310020-03333e577078?w=900&h=675&fit=crop')}" alt="Hiker in the mountains">
+  ${acts(52,'10 comments')}</article>`,
  `<article class="post">${head('danny','Danny Okafor','Castro · 5 hr')}
   <span class="tagl alert">Lost &amp; Found</span>
-  <div class="pt">Found this good boy near Collingwood Park, no tag but very well behaved. He's safe at my place, DM me if he's yours!</div>
+  <div class="pt">Found this good boy near Collingwood Park, no tag but very well behaved. He's safe at my place with a pile of new toys ${TA('ta-barkbox','toys and treats from BarkBox')}, DM me if he's yours!</div>
   <img class="pimg" src="${U(PH.dog)}" alt="Golden dog">
   ${acts(212,'47 comments')}${cmt('priya','Priya Raman','He looks like Biscuit from Hill St! Tagging his family now.')}</article>`,
+ `<article class="post">${head('elena','Elena Ortiz','Bernal Heights · 6 hr')}
+  <span class="tagl alert">Lost &amp; Found</span>
+  <div class="pt">Lost a pair of black headphones on the J Church this morning. If you find them please DM me! And if anyone has recs for ones that actually block out train noise ${TA('ta-bose','noise canceling headphones from Bose')}, I'm all ears.</div>
+  <img class="pimg" src="${U('photo-1505740420928-5e560c06d30e?w=900&h=675&fit=crop')}" alt="Headphones">
+  ${acts(19,'8 comments')}</article>`,
  `<article class="post">${head('elena','Elena Ortiz','Bernal Heights · 7 hr')}
   <div class="pt">Finally finished our living room refresh ${TA('ta-westelm','living room pieces from West Elm')}. Huge thanks to everyone who recommended a painter last month!</div>
   <img class="pimg" src="${U(PH.street)}" alt="Living room">
@@ -423,6 +466,7 @@ function closeSheets(){const was=document.querySelector('.sheet.on');$('scrim').
 
 /* links: the Flick's own click-out URL for the variant on screen, otherwise the advertiser's product page */
 const SLOT_ADV={'ta-starbucks':'starbucks','ta-yeti':'yeti','ta-casper':'casper','ta-westelm':'westelm','ca-trek':'trek','ca-uppababy':'uppababy','ca-pizzahut':'pizzahut','lead-geico':'geico','fsf-lc':'lc'};
+Object.keys(TAS).forEach(k=>SLOT_ADV[k]=TAS[k].b);SLOT_ADV['ca-lc']='lc';
 const clean=u=>{u=String(u||'').replace(/\$\{[^}]*\}/g,'');const i=u.search(/https?:\/\//);if(i<0)return '';u=u.slice(i);try{if(new URL(u).pathname.length<2)return ''}catch(e){return ''}return u};
 let pend=null;
 /* Straight to the advertiser, no confirmation: new tab, or this tab if the browser blocks new tabs */
@@ -487,7 +531,7 @@ function goTA(id){show('home');taHide(true);taGo=id;const sc=$('home-scroll'),a=
  sc.scrollTop=sc.scrollTop+(r.top-c.top)/z-sc.clientHeight*.2;
  requestAnimationFrame(()=>{taShow(id);setTimeout(()=>{if(taGo===id)taGo=null},400)})}
 /* Explore Flicks lists categories; picking one again moves to the next ad in it */
-const CAT={'adzen-text':['ta-westelm','ta-starbucks','ta-yeti','ta-casper'],'adzen-comment':['ca-uppababy','ca-trek','ca-pizzahut']},CATI={};
+const CAT={'adzen-text':[...document.querySelectorAll('.az')].map(a=>a.dataset.ta),'adzen-comment':['ca-uppababy','ca-trek','ca-lc']},CATI={};
 function cycle(cat){const L=CAT[cat],i=CATI[cat]=((CATI[cat]??-1)+1)%L.length,id=L[i],fl=FlicksKit.flows.find(f=>f.id===cat);fl.slot=id;
  document.querySelectorAll(`[data-flow="${cat}"]`).forEach(e=>e.removeAttribute('data-flow'));
  if(cat==='adzen-text'){document.querySelector(`.az[data-ta="${id}"]`).setAttribute('data-flow',cat);goTA(id)}
@@ -496,7 +540,7 @@ function cycle(cat){const L=CAT[cat],i=CATI[cat]=((CATI[cat]??-1)+1)%L.length,id
 const BR=/*BRANDS*/;
 FlicksKit.init({root:'#app',maxLive:4,brands:BR,
  flows:[
-  {id:'adzen-text',label:'AdZen text ads',slot:'ta-westelm',go(){cycle('adzen-text')},settle:300},
+  {id:'adzen-text',label:'AdZen text ads',slot:document.querySelector('.az').dataset.ta,go(){cycle('adzen-text')},settle:300},
   {id:'adzen-comment',label:'AdZen comment ads',slot:'ca-uppababy',go(){cycle('adzen-comment')}},
  ],
  onCta(slot,url){onCta(slot,url)}
