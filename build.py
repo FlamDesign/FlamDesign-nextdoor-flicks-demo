@@ -9,8 +9,7 @@ HIDE = ('<script>(function(){var n=0;(function f(){var v=document.querySelector(
         'if(r&&!r.querySelector("style[data-nd]")){var s=document.createElement("style");s.setAttribute("data-nd","");'
         's.textContent="button[data-node]:not([data-vertex-diff]){visibility:hidden!important;pointer-events:none!important}";r.appendChild(s)}'
         'if(++n<240)setTimeout(f,250)})()})();</script>')
-B = {'geico': ('GEICO', 'geico', ''),
-     'lc': ('Little Caesars', 'little-caesars', ''), 'westelm': ('West Elm', 'west-elm', ''),
+B = {'westelm': ('West Elm', 'west-elm', ''),
      'starbucks': ('Starbucks', 'starbucks', ''), 'yeti': ('YETI', 'yeti', ''), 'casper': ('Casper', 'casper', ''),
      'trek': ('Trek', 'trek', ''), 'uppababy': ('UPPAbaby', 'uppababy', ''), 'pizzahut': ('Pizza Hut', 'pizza-hut', '')}
 SIZE = {'starbucks': [700, 700]}

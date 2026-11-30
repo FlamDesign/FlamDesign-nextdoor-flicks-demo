@@ -1,21 +1,17 @@
 # Flicks on Nextdoor: concept demo
 
-Clickable concept of the Nextdoor app with Flicks inside AdZen's contextual ads and in Nextdoor's own ad placements. Open "Explore Flicks" to jump to each one.
+Clickable concept of the Nextdoor app with Flicks inside AdZen's contextual ads. Open "Explore Flicks" to jump to each one.
 
 AdZen ads:
 - Text ads: a highlighted link after a keyword in a neighbor's post, marked "Ad". Hover (or tap on a phone) opens the Flick. West Elm, Starbucks, YETI, Casper
 - Comment ads: a sponsored reply that answers the post, with the Flick inside. Trek, UPPAbaby, Pizza Hut
 
-Nextdoor ad placements:
+Nextdoor's own ad placements are saved for later on two branches: `saved/nextdoor-all-placements` (Takeover, video, carousel, Spotlight, lead gen and For Sale & Free, plus the AdZen ads) and `saved/nextdoor-placements` (lead gen and For Sale & Free, plus the AdZen ads).
 
-1. Lead gen ad, with Nextdoor's prefilled quote form; the coverage picked follows the option shown in the Flick (GEICO)
-2. For Sale & Free sponsored listing (Little Caesars)
-
-Nextdoor's own call-to-action button sits under every ad, so the Flicks' built-in buttons are hidden. Works on desktop (phone frame) and on a phone (full screen).
 
 Built by Flam for partner conversations. Not affiliated with or endorsed by Nextdoor, AdZen or the advertisers shown.
 
-Advertisers: West Elm, Starbucks, YETI, Casper, Trek, UPPAbaby, Pizza Hut, GEICO, Little Caesars. Neighbors, posts, places and counts are invented. Photos via Unsplash.
+Advertisers: West Elm, Starbucks, YETI, Casper, Trek, UPPAbaby, Pizza Hut. Neighbors, posts, places and counts are invented. Photos via Unsplash.
 
 ## Testing
 
