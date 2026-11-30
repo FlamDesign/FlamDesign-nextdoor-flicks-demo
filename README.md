@@ -8,18 +8,14 @@ AdZen ads:
 
 Nextdoor ad placements:
 
-1. Takeover, the first sponsored post in the Newsfeed (Lovesac)
-2. Video ad in the Newsfeed (Chevrolet Silverado)
-3. Carousel ad, with a Flick as the lead card (BMO)
-4. Spotlight ad (BarkBox)
-5. Lead gen ad, with Nextdoor's prefilled quote form; the coverage picked follows the option shown in the Flick (GEICO)
-6. For Sale & Free sponsored listing (Little Caesars)
+1. Lead gen ad, with Nextdoor's prefilled quote form; the coverage picked follows the option shown in the Flick (GEICO)
+2. For Sale & Free sponsored listing (Little Caesars)
 
 Nextdoor's own call-to-action button sits under every ad, so the Flicks' built-in buttons are hidden. Works on desktop (phone frame) and on a phone (full screen).
 
 Built by Flam for partner conversations. Not affiliated with or endorsed by Nextdoor, AdZen or the advertisers shown.
 
-Advertisers: West Elm, Starbucks, YETI, Casper, Trek, UPPAbaby, Pizza Hut, Lovesac, Chevrolet, BMO, BarkBox, GEICO, Little Caesars. Neighbors, posts, places and counts are invented. Photos via Unsplash.
+Advertisers: West Elm, Starbucks, YETI, Casper, Trek, UPPAbaby, Pizza Hut, GEICO, Little Caesars. Neighbors, posts, places and counts are invented. Photos via Unsplash.
 
 ## Testing
 
